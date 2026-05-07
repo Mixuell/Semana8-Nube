@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechStore - Inventario Seguro</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>TechStore</h1>
+          <p class="muted">Inventario seguro: MFA · RBAC · ABAC · Reportes</p>
+        </div>
+        <div class="heroRight">
+          <span id="sessionBadge" class="badge">Sin sesion</span>
+          <button id="btnLogout" type="button" class="btnGhost hidden">Cerrar sesion</button>
+        </div>
+      </header>
+
+      <!-- Acceso MFA -->
+      <div id="authSection" class="layout">
+        <section class="card">
+          <h2>Acceso</h2>
+          <div class="grid">
+            <input id="email" type="email" placeholder="Correo" autocomplete="username" />
+            <input id="password" type="password" placeholder="Contrasena" autocomplete="current-password" />
+          </div>
+          <button id="btnLogin" type="button">Iniciar sesion</button>
+          <div class="grid one mfaRow">
+            <input id="mfaCode" inputmode="numeric" maxlength="6" placeholder="Codigo MFA (6 digitos)" />
+          </div>
+          <button id="btnVerify" type="button">Verificar MFA</button>
+          <p class="hint muted">Si no tienes SMTP, el codigo sale en la consola del servidor: <code>[MFA DEV]</code></p>
+        </section>
+      </div>
+
+      <!-- Espacio de trabajo por perfil (post MFA) -->
+      <div id="workspace" class="workspace hidden">
+        <p id="profileLine" class="profileLine"></p>
+        <p id="statusText" class="status ok">Sesion iniciada.</p>
+
+        <!-- Admin: usuarios -->
+        <section class="card" data-visible-for="Admin">
+          <h2>Gestion de usuarios</h2>
+          <p class="muted small">CRUD usuarios y asignacion de roles.</p>
+          <div class="formGrid">
+            <input id="nuEmail" type="email" placeholder="Email nuevo usuario" />
+            <input id="nuPassword" type="password" placeholder="Contrasena (reglas seguras)" />
+            <input id="nuFullName" placeholder="Nombre completo" />
+            <select id="nuStoreId"></select>
+            <button id="btnUserCreate" type="button">Crear usuario</button>
+          </div>
+          <div class="assignRow">
+            <select id="assignUserId"></select>
+            <select id="assignRoleId"></select>
+            <button id="btnAssignRole" type="button">Asignar rol</button>
+          </div>
+          <div id="usersGrid" class="cardGrid"></div>
+        </section>
+
+        <!-- Admin: roles CRUD -->
+        <section class="card" data-visible-for="Admin">
+          <h2>Gestion de roles</h2>
+          <div class="formGrid">
+            <input id="newRoleName" placeholder="Nombre rol" />
+            <input id="newRoleDesc" placeholder="Descripcion" />
+            <button id="btnRoleCreate" type="button">Crear rol</button>
+          </div>
+          <div id="rolesAdminGrid" class="cardGrid"></div>
+        </section>
+
+        <!-- Todos los perfiles logueados: ver definicion de roles (lectura) -->
+        <section class="card">
+          <h2>Roles del sistema</h2>
+          <p class="muted small">Todos los perfiles pueden consultar esta lista.</p>
+          <div id="rolesReadGrid" class="cardGrid"></div>
+        </section>
+
+        <!-- Productos ABAC -->
+        <section class="card">
+          <h2>Inventario de productos</h2>
+          <p id="productsHint" class="muted small"></p>
+          <div id="newProductWrap" class="newProductWrap hidden"></div>
+          <div id="productsGrid" class="cardGrid"></div>
+        </section>
+
+        <!-- Reportes -->
+        <section class="card">
+          <h2>Reportes</h2>
+          <p class="muted small">Gerente / Empleado: solo su tienda. Admin / Auditor: todas.</p>
+          <div class="actions">
+            <button id="btnRefreshReport" type="button">Actualizar reporte</button>
+            <button id="btnDownloadCsv" type="button">Descargar CSV</button>
+          </div>
+          <div id="reportTiles" class="cardGrid"></div>
+          <div id="reportSummary" class="reportSummary"></div>
+        </section>
+      </div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
